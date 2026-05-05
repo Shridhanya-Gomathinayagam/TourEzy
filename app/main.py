@@ -5,6 +5,7 @@ from fastapi.responses import HTMLResponse
 import uvicorn
 import asyncio
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from .core.config import settings
 from .api import auth, tourist, websocket
@@ -41,6 +42,11 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+
+def _read_static_html(filename: str) -> str:
+    path = Path(__file__).resolve().parent / "static" / filename
+    return path.read_text(encoding="utf-8")
+
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
@@ -61,11 +67,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 # Health check
 @app.get("/")
 async def root():
-    return {
-        "message": "Smart Tourist Safety Monitoring System API",
-        "version": "1.0.0",
-        "status": "running"
-    }
+    return HTMLResponse(_read_static_html("index.html"))
 
 @app.get("/health")
 async def health_check():
@@ -74,16 +76,12 @@ async def health_check():
 
 @app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
 async def privacy_page():
-    from pathlib import Path
-    p = Path(__file__).resolve().parent / "static" / "privacy.html"
-    return HTMLResponse(p.read_text(encoding="utf-8"))
+    return HTMLResponse(_read_static_html("privacy.html"))
 
 
 @app.get("/terms", response_class=HTMLResponse, include_in_schema=False)
 async def terms_page():
-    from pathlib import Path
-    p = Path(__file__).resolve().parent / "static" / "terms.html"
-    return HTMLResponse(p.read_text(encoding="utf-8"))
+    return HTMLResponse(_read_static_html("terms.html"))
 
 # Include routers
 app.include_router(auth.router, prefix="/api/v1")
