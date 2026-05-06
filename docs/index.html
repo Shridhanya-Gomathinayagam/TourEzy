@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tourist Safety Hub</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #0f172a;
+        --bg2: #111827;
+        --card: rgba(15, 23, 42, 0.7);
+        --text: #e5eefb;
+        --muted: #9fb2d0;
+        --accent: #38bdf8;
+        --accent2: #22c55e;
+        --border: rgba(148, 163, 184, 0.22);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 30%),
+          radial-gradient(circle at top right, rgba(34, 197, 94, 0.2), transparent 28%),
+          linear-gradient(160deg, var(--bg), var(--bg2));
+        min-height: 100vh;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 24px;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+        text-decoration: none;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 24px;
+        align-items: stretch;
+        margin-top: 28px;
+      }
+
+      .panel {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--card);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 24px 80px rgba(2, 6, 23, 0.35);
+      }
+
+      .hero-copy {
+        padding: 44px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 5vw, 4.8rem);
+        line-height: 0.96;
+        letter-spacing: -0.05em;
+      }
+
+      .lede {
+        margin: 20px 0 0;
+        max-width: 58ch;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .button.primary {
+        background: linear-gradient(135deg, var(--accent), #0ea5e9);
+        color: #03111d;
+      }
+
+      .button.secondary {
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .stats {
+        display: grid;
+        gap: 14px;
+        padding: 24px;
+      }
+
+      .stat {
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(15, 23, 42, 0.52);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+      }
+
+      .section {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .feature {
+        padding: 22px;
+      }
+
+      .feature h2 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .footer {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .section {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">Smart Tourist Safety Monitoring System</div>
+        <a class="pill" href="/docs">Open API Docs</a>
+      </div>
+
+      <main class="hero">
+        <section class="panel hero-copy">
+          <h1>Safer travel starts with real-time awareness.</h1>
+          <p class="lede">
+            A lightweight safety platform for tourists, trip tracking, alerts, and live incident response.
+            Use the API to connect authentication, monitoring, notifications, and emergency workflows.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="/docs">Explore the API</a>
+            <a class="button secondary" href="/health">Check system status</a>
+          </div>
+        </section>
+
+        <aside class="panel stats">
+          <div class="stat">
+            <strong>Live monitoring</strong>
+            WebSocket-powered alerts for trips and safety events.
+          </div>
+          <div class="stat">
+            <strong>Tourist profile data</strong>
+            Secure auth, trip records, and location-aware safety services.
+          </div>
+          <div class="stat">
+            <strong>Emergency response</strong>
+            Panic actions, notifications, and incident evidence collection.
+          </div>
+        </aside>
+      </main>
+
+      <section class="section">
+        <article class="panel feature">
+          <h2>Authentication</h2>
+          <p>Register, sign in, and manage tourist profiles through the API.</p>
+        </article>
+        <article class="panel feature">
+          <h2>Safety Tracking</h2>
+          <p>Send live location updates and keep trips visible to the monitoring layer.</p>
+        </article>
+        <article class="panel feature">
+          <h2>Support Pages</h2>
+          <p>View the privacy policy and terms of service directly from the backend.</p>
+        </article>
+      </section>
+
+      <div class="footer">Built for tourists, responders, and platform operators working from one API.</div>
+    </div>
+  </body>
+</html>
